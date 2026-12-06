@@ -347,12 +347,15 @@ function getSubjectLangScripts(slug: string): string {
 
 export const SIM_BRIDGE_HTML = `
 <style data-theme-skip>
+  html { scrollbar-gutter: auto !important; }
+  html, body, * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; background: transparent !important; }
   .telegram-link, a[href*="t.me"], a[href*="vk.com"], a[href*="wikipedia.org"], lab-open-app, .lab-open-in { display: none !important; }
   .ed-sim-brand { display: inline-flex; align-items: center; gap: 6px; pointer-events: none; user-select: none; }
 </style>
 <script>
 (function(){
-  var CSS_HIDE = '.telegram-link, a[href*="t.me"], a[href*="vk.com"], a[href*="wikipedia.org"], lab-open-app, .lab-open-in { display: none !important; } .ed-sim-brand { pointer-events: none; user-select: none; }';
+  var CSS_HIDE = 'html { scrollbar-gutter: auto !important; } html, body, * { scrollbar-width: none !important; -ms-overflow-style: none !important; } html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; background: transparent !important; } .telegram-link, a[href*="t.me"], a[href*="vk.com"], a[href*="wikipedia.org"], lab-open-app, .lab-open-in { display: none !important; } .ed-sim-brand { pointer-events: none; user-select: none; }';
   function findCatalogModalWindow() {
     var w = window;
     while (w) {

@@ -69,7 +69,25 @@ html[data-theme="dark"] {
 
 html {
   scroll-behavior: smooth;
-  scrollbar-gutter: stable;
+  scrollbar-gutter: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html,
+body,
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+  background: transparent !important;
 }
 
 body {
@@ -797,24 +815,14 @@ html[data-theme="dark"] .ed-sandbox[data-mode="rus"] .ed-sandbox-launch {
   box-shadow: var(--ed-inner-hi), var(--ed-shadow);
   max-height: calc(100vh - 104px);
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ed-border-strong) transparent;
+  scrollbar-width: none;
 }
 
 .ed-rail::-webkit-scrollbar,
 .ed-rail-sections::-webkit-scrollbar {
-  width: 4px;
-}
-
-.ed-rail::-webkit-scrollbar-track,
-.ed-rail-sections::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.ed-rail::-webkit-scrollbar-thumb,
-.ed-rail-sections::-webkit-scrollbar-thumb {
-  background: var(--ed-border-strong);
-  border-radius: 4px;
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 .ed-rail-block {
@@ -1013,8 +1021,7 @@ html[data-theme="dark"] .ed-sandbox[data-mode="rus"] .ed-sandbox-launch {
   max-height: 280px;
   overflow-y: auto;
   padding-right: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ed-border-strong) transparent;
+  scrollbar-width: none;
 }
 
 .ed-rail-sec-btn {
