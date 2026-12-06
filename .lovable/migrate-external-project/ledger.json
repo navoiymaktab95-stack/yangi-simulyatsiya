@@ -1,0 +1,7 @@
+[
+ {"capability":"catalog page","source":"lab.neofamily.ru/index.html","outcome":"served from public/catalog.html at /","status":"migrated","next_action":"none"},
+ {"capability":"simulation proxy + rebranding","source":"server.js /sim/:slug","outcome":"server route /sim/$","status":"migrated","next_action":"none"},
+ {"capability":"upstream asset fallback","source":"server.js /assets/*","outcome":"server route /assets/$","status":"migrated","next_action":"none"},
+ {"capability":"root slug redirects","source":"server.js /:slug","outcome":"server route /$slug","status":"migrated","next_action":"none"},
+ {"capability":"database/auth/secrets","source":"none detected","outcome":"not applicable","status":"verified","next_action":"none"}
+]
