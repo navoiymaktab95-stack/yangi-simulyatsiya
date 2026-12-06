@@ -4,6 +4,7 @@ import path from "node:path";
 const CANDIDATE_PATHS = [
   path.resolve(process.cwd(), "public/catalog.html"),
   path.resolve(process.cwd(), ".output/public/catalog.html"),
+  path.resolve(process.cwd(), ".vercel/output/static/catalog.html"),
   path.resolve(process.cwd(), "dist/client/catalog.html"),
 ];
 

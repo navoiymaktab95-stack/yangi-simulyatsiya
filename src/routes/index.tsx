@@ -11,7 +11,12 @@ export async function serveCatalog(request: Request): Promise<Response> {
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" },
     });
   }
-  const res = await fetch(new URL("/catalog.html", request.url));
+  const forwardHeaders = new Headers();
+  const bypass = request.headers.get("x-vercel-protection-bypass");
+  if (bypass) forwardHeaders.set("x-vercel-protection-bypass", bypass);
+  const cookie = request.headers.get("cookie");
+  if (cookie) forwardHeaders.set("cookie", cookie);
+  const res = await fetch(new URL("/catalog.html", request.url), { headers: forwardHeaders });
   if (!res.ok) return new Response(null, { status: 302, headers: { Location: "/catalog.html" } });
   return new Response(res.body, {
     status: 200,
