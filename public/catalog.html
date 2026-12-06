@@ -5,20 +5,28 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>EduSAT Academy — интерактивные симуляции, анимации и тренажёры</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="EduSAT Academy">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:title" content="EduSAT Academy — интерактивные симуляции, анимации и тренажёры">
     <meta property="og:description" content="EduSAT Academy — интерактивные симуляции, научные анимации и тренажёры по биологии, химии и русскому языку.">
+    <meta property="og:image" content="/og-image.png">
     <meta property="og:image:alt" content="EduSAT Academy">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="EduSAT Academy — интерактивные симуляции, анимации и тренажёры">
+    <meta name="twitter:description" content="EduSAT Academy — интерактивные симуляции, научные анимации и тренажёры по биологии, химии и русскому языку.">
+    <meta name="twitter:image" content="/og-image.png">
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
             "@type": "WebSite",
             "name": "EduSAT Academy",
+            "url": "/",
+            "logo": "/icon-192.png",
             "description": "EduSAT Academy — интерактивные симуляции, научные анимации и тренажёры по биологии, химии и русскому языку.",
             "inLanguage": "ru"
         }
@@ -12757,6 +12765,40 @@
         </header>
     </div>
 
+    <header class="ed-subj-bar" id="subjectWindowBar" aria-label="Окно направления" hidden>
+        <div class="ed-subj-bar-inner">
+            <div class="ed-subj-bar-l">
+                <button type="button" class="ed-subj-back" id="subjWinBackBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    <span id="subjWinBackText">На главную</span>
+                </button>
+                <div class="ed-subj-badge">
+                    <span class="ed-subj-dot" aria-hidden="true"></span>
+                    <h1 class="ed-subj-title" id="subjWinTitle">Биология</h1>
+                    <span class="ed-subj-cnt" id="subjWinCnt">57</span>
+                </div>
+            </div>
+            <nav class="ed-subj-tabs" aria-label="Выбор направления">
+                <button type="button" class="ed-subj-tab" data-subj-win-tab="bio" aria-pressed="false">Биология</button>
+                <button type="button" class="ed-subj-tab" data-subj-win-tab="chem" aria-pressed="false">Химия</button>
+                <button type="button" class="ed-subj-tab" data-subj-win-tab="rus" aria-pressed="false">Русский язык</button>
+            </nav>
+            <div class="ed-subj-bar-r">
+                <div class="ed-lang-switch" role="group" aria-label="Язык интерфейса / Til">
+                    <button type="button" class="ed-lang-btn" data-lang-btn="ru" aria-pressed="true">RU</button>
+                    <button type="button" class="ed-lang-btn" data-lang-btn="uz" aria-pressed="false">OʻZ</button>
+                </div>
+                <button type="button" class="ed-sim-icon-btn" id="subjThemeBtn" title="Переключить тему" aria-label="Переключить тему">
+                    <svg class="i-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>
+                    <svg class="i-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <button type="button" class="ed-sim-icon-btn ed-sim-x" id="subjWinCloseBtn" title="Закрыть" aria-label="Закрыть">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
     <main class="page">
         <section class="ed-hero" aria-label="О платформе EduSAT Academy">
             <div class="ed-hero-main">
@@ -12899,7 +12941,7 @@
                     </form>
                 </div>
 
-                <div class="ed-rail-block ed-rail-block--desktop-only">
+                <div class="ed-rail-block ed-rail-block--desktop-only ed-rail-block--subj">
                     <h2 class="ed-rail-title">Дисциплины</h2>
                     <div class="ed-rail-subjects" role="group" aria-label="Выбор дисциплины">
                         <button type="button" class="ed-rail-subj-btn" data-rail-subject="all" aria-pressed="true">
@@ -17790,6 +17832,7 @@
             }
 
             function wakeVisible() {
+                if (simModal && !simModal.hidden) return;
                 var now = [];
                 previews.forEach(function(c) {
                     if (!c.vis || c.live || !c.ok) return;
@@ -17898,29 +17941,78 @@
                 return head;
             }
 
+            var animFrameId = 0;
             function animateVisibleCards(cards) {
                 if (!hasRenderedOnce) {
                     hasRenderedOnce = true;
                     return;
                 }
                 if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                var limit = Math.min(cards.length, 15);
+                if (animFrameId) cancelAnimationFrame(animFrameId);
+                var limit = Math.min(cards.length, 12);
                 for (var i = 0; i < limit; i++) {
-                    (function(card, delay) {
-                        card.classList.remove('is-reveal');
-                        card.style.animationDelay = delay + 'ms';
-                        void card.offsetWidth;
-                        card.classList.add('is-reveal');
-                        setTimeout(function() {
-                            card.classList.remove('is-reveal');
-                            card.style.animationDelay = '';
-                        }, 360 + delay);
-                    })(cards[i], i * 18);
+                    cards[i].classList.remove('is-reveal');
                 }
+                animFrameId = requestAnimationFrame(function() {
+                    animFrameId = 0;
+                    for (var i = 0; i < limit; i++) {
+                        (function(card, delay) {
+                            card.style.animationDelay = delay + 'ms';
+                            card.classList.add('is-reveal');
+                            setTimeout(function() {
+                                card.classList.remove('is-reveal');
+                                card.style.animationDelay = '';
+                            }, 340 + delay);
+                        })(cards[i], i * 16);
+                    }
+                });
+            }
+
+            var subjWinBar = document.getElementById('subjectWindowBar');
+            var subjWinBackBtn = document.getElementById('subjWinBackBtn');
+            var subjWinBackText = document.getElementById('subjWinBackText');
+            var subjWinCloseBtn = document.getElementById('subjWinCloseBtn');
+            var subjWinTitle = document.getElementById('subjWinTitle');
+            var subjWinCnt = document.getElementById('subjWinCnt');
+            var subjThemeBtn = document.getElementById('subjThemeBtn');
+            var subjWinTabs = [].slice.call(document.querySelectorAll('[data-subj-win-tab]'));
+            var prevWindowSubject = 'all';
+            var savedHomeScrollY = 0;
+
+            function syncSubjectWindow(subj) {
+                var isSubjWin = subj === 'bio' || subj === 'chem' || subj === 'rus';
+                var wasSubjWin = prevWindowSubject === 'bio' || prevWindowSubject === 'chem' || prevWindowSubject === 'rus';
+                if (isSubjWin) {
+                    if (!wasSubjWin) {
+                        savedHomeScrollY = window.scrollY || 0;
+                    }
+                    document.documentElement.setAttribute('data-subject-window', subj);
+                    if (subjWinBar) subjWinBar.hidden = false;
+                    if (subjWinTitle) subjWinTitle.textContent = LABELS[subj] || subj;
+                    if (subjWinCnt) subjWinCnt.textContent = counts[subj] || 0;
+                    subjWinTabs.forEach(function(t) {
+                        t.setAttribute('aria-pressed', t.getAttribute('data-subj-win-tab') === subj ? 'true' : 'false');
+                    });
+                    if (!wasSubjWin || prevWindowSubject !== subj) {
+                        document.body.style.minHeight = '';
+                        window.scrollTo({ top: 0, behavior: 'auto' });
+                    }
+                } else {
+                    document.documentElement.removeAttribute('data-subject-window');
+                    if (subjWinBar) subjWinBar.hidden = true;
+                    if (wasSubjWin) {
+                        document.body.style.minHeight = '';
+                        window.scrollTo({ top: savedHomeScrollY, behavior: 'auto' });
+                        savedHomeScrollY = 0;
+                    }
+                }
+                prevWindowSubject = subj;
             }
 
             function apply(subj, q) {
-                holdScroll();
+                var nextSubj = subj !== undefined ? subj : currentSubject;
+                var keepHold = nextSubj === prevWindowSubject;
+                if (keepHold) holdScroll();
                 if (subj !== undefined) currentSubject = subj;
                 subj = currentSubject;
                 q = q === undefined ? (input ? input.value : '') : q;
@@ -17969,6 +18061,7 @@
                 });
                 var order = ordered();
                 var visibleCards = [];
+                var frag = document.createDocumentFragment();
                 if (qWords.length) {
                     var rank = new Map(order.map(function(e, i) {
                         return [e.card, i];
@@ -17977,7 +18070,7 @@
                         return b[0] - a[0] || rank.get(a[1]) - rank.get(b[1]);
                     });
                     scored.forEach(function(x) {
-                        grid.appendChild(x[1]);
+                        frag.appendChild(x[1]);
                         visibleCards.push(x[1]);
                     });
                 } else if (currentView === 'grouped') {
@@ -17995,29 +18088,30 @@
                     SECTIONS.forEach(function(s) {
                         if (!buckets.has(s.slug)) return;
                         var b = buckets.get(s.slug);
-                        grid.appendChild(makeGroupHead(b.info, b.cards.length));
+                        frag.appendChild(makeGroupHead(b.info, b.cards.length));
                         b.cards.forEach(function(c) {
-                            grid.appendChild(c);
+                            frag.appendChild(c);
                             visibleCards.push(c);
                         });
                         buckets.delete(s.slug);
                     });
                     buckets.forEach(function(b) {
-                        grid.appendChild(makeGroupHead(b.info, b.cards.length));
+                        frag.appendChild(makeGroupHead(b.info, b.cards.length));
                         b.cards.forEach(function(c) {
-                            grid.appendChild(c);
+                            frag.appendChild(c);
                             visibleCards.push(c);
                         });
                     });
                     hiddenCards.forEach(function(c) {
-                        grid.appendChild(c);
+                        frag.appendChild(c);
                     });
                 } else {
                     order.forEach(function(e) {
-                        grid.appendChild(e.card);
+                        frag.appendChild(e.card);
                         if (!e.card.hidden) visibleCards.push(e.card);
                     });
                 }
+                grid.appendChild(frag);
 
                 var el = document.getElementById('simCount');
                 if (el) {
@@ -18035,8 +18129,11 @@
                 if (clearBtn) clearBtn.hidden = !q;
                 if (searchForm) searchForm.classList.toggle('has-query', !!q);
 
+                var isSubjWinNow = subj === 'bio' || subj === 'chem' || subj === 'rus';
                 if (resetFiltersBtn) {
-                    resetFiltersBtn.hidden = !(subj !== 'all' || currentKind !== 'all' || currentSection || (q && q.trim()));
+                    resetFiltersBtn.hidden = isSubjWinNow
+                        ? !(currentKind !== 'all' || currentSection || (q && q.trim()))
+                        : !(subj !== 'all' || currentKind !== 'all' || currentSection || (q && q.trim()));
                 }
 
                 links.forEach(function(a) {
@@ -18069,6 +18166,7 @@
                     if (a.getAttribute('data-subject') === subj && a.getAttribute('data-title')) document.title = a.getAttribute('data-title');
                 });
                 fillSections(subj);
+                syncSubjectWindow(subj);
                 moveGlider();
                 animateVisibleCards(visibleCards);
                 releaseScroll();
@@ -18078,8 +18176,9 @@
                 if (input) input.value = '';
                 currentKind = 'all';
                 currentSection = '';
-                apply('all', '');
-                history.replaceState(history.state, '', urlFor('all'));
+                var keepSubj = (currentSubject === 'bio' || currentSubject === 'chem' || currentSubject === 'rus') ? currentSubject : 'all';
+                apply(keepSubj, '');
+                history.replaceState(history.state, '', urlFor(keepSubj));
             }
 
             if (resetFiltersBtn) {
@@ -18157,10 +18256,38 @@
                 }
                 apply(subj);
                 pushUrl(urlFor(subj), { subject: subj });
-                if (scrollToCat) {
+                if (scrollToCat && subj === 'all') {
                     var cat = document.getElementById('catalog');
                     if (cat) cat.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
+            }
+
+            if (subjWinBackBtn) {
+                subjWinBackBtn.addEventListener('click', function() {
+                    if (input) input.value = '';
+                    currentKind = 'all';
+                    switchSubject('all', false);
+                });
+            }
+            if (subjWinCloseBtn) {
+                subjWinCloseBtn.addEventListener('click', function() {
+                    if (input) input.value = '';
+                    currentKind = 'all';
+                    switchSubject('all', false);
+                });
+            }
+            subjWinTabs.forEach(function(tab) {
+                tab.addEventListener('click', function() {
+                    var s = tab.getAttribute('data-subj-win-tab');
+                    if (s) switchSubject(s, false);
+                });
+            });
+            if (subjThemeBtn) {
+                subjThemeBtn.addEventListener('click', function() {
+                    var navBtn = document.querySelector('.ed-nav-actions .lab-theme-btn');
+                    if (navBtn) navBtn.click();
+                    else if (window.labTheme && typeof window.labTheme.toggle === 'function') window.labTheme.toggle();
+                });
             }
 
             links.forEach(function(a) {
@@ -18216,8 +18343,10 @@
                     if (input) input.value = q;
                     apply(s, q);
                     pushUrl(urlFor(s), { subject: s });
-                    var cat = document.getElementById('catalog');
-                    if (cat) cat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    if (s === 'all') {
+                        var cat = document.getElementById('catalog');
+                        if (cat) cat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                 });
             });
 
@@ -18430,9 +18559,15 @@
                 if (ev.data && ev.data.type === 'edusat:close-sim') closeSimulation();
             });
             document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && simModal && !simModal.hidden) {
+                if (e.key !== 'Escape') return;
+                if (simModal && !simModal.hidden) {
                     e.preventDefault();
                     closeSimulation();
+                } else if (currentSubject !== 'all' && document.activeElement !== input) {
+                    e.preventDefault();
+                    if (input) input.value = '';
+                    currentKind = 'all';
+                    switchSubject('all', false);
                 }
             });
 
@@ -18516,6 +18651,7 @@
                 ruSnap.emptyReset = txt(q('#emptyReset'));
                 ruSnap.footerHtml = q('.ed-footer') ? q('.ed-footer').innerHTML : '';
                 ruSnap.modalBack = txt(q('#simModalClose span'));
+                ruSnap.subjBackText = txt(q('#subjWinBackText'));
                 ruSnap.modalPrev = simPrevBtn ? simPrevBtn.title : '';
                 ruSnap.modalNext = simNextBtn ? simNextBtn.title : '';
                 ruSnap.modalTheme = simThemeBtn ? simThemeBtn.title : '';
@@ -18783,12 +18919,22 @@
 
                 var mBack = q('#simModalClose span');
                 if (mBack) mBack.textContent = isUz ? ui.modalBack : ruSnap.modalBack;
+                if (subjWinBackText) subjWinBackText.textContent = isUz ? (ui.subjBackHome || 'Bosh sahifaga') : (ruSnap.subjBackText || 'На главную');
+                if (subjWinBar) subjWinBar.setAttribute('aria-label', isUz ? (ui.subjWindowAria || 'Yoʻnalish oynasi') : 'Окно направления');
+                subjWinTabs.forEach(function(t) {
+                    var ts = t.getAttribute('data-subj-win-tab');
+                    if (ts === 'bio') t.textContent = isUz ? ui.navBio : 'Биология';
+                    else if (ts === 'chem') t.textContent = isUz ? ui.navChem : 'Химия';
+                    else if (ts === 'rus') t.textContent = isUz ? ui.navRus : 'Русский язык';
+                });
                 [
                     [simPrevBtn, isUz ? ui.modalPrev : ruSnap.modalPrev],
                     [simNextBtn, isUz ? ui.modalNext : ruSnap.modalNext],
                     [simThemeBtn, isUz ? ui.modalTheme : ruSnap.modalTheme],
+                    [subjThemeBtn, isUz ? ui.modalTheme : ruSnap.modalTheme],
                     [simStandaloneLink, isUz ? ui.modalStandalone : ruSnap.modalStandalone],
                     [simModalX, isUz ? ui.modalClose : ruSnap.modalClose],
+                    [subjWinCloseBtn, isUz ? ui.modalClose : ruSnap.modalClose],
                     [scrollTopBtn, isUz ? ui.scrollTop : ruSnap.scrollTop]
                 ].forEach(function(pair) {
                     if (!pair[0]) return;
@@ -18805,9 +18951,12 @@
                 });
 
                 var metaDesc = q('meta[name="description"]'), ogTitle = q('meta[property="og:title"]'), ogDesc = q('meta[property="og:description"]');
+                var twTitle = q('meta[name="twitter:title"]'), twDesc = q('meta[name="twitter:description"]');
                 if (metaDesc) metaDesc.setAttribute('content', isUz ? UZ.meta.descAll : ruSnap.metaDesc);
                 if (ogTitle) ogTitle.setAttribute('content', isUz ? UZ.meta.titleAll : ruSnap.ogTitle);
                 if (ogDesc) ogDesc.setAttribute('content', isUz ? UZ.meta.descAll : ruSnap.ogDesc);
+                if (twTitle) twTitle.setAttribute('content', isUz ? UZ.meta.titleAll : ruSnap.ogTitle);
+                if (twDesc) twDesc.setAttribute('content', isUz ? UZ.meta.descAll : ruSnap.ogDesc);
 
                 ruSnap.cards.forEach(function(item) {
                     var uzc = isUz ? UZ.cards[item.slug] : null;

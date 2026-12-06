@@ -105,7 +105,9 @@
       ariaSubjectBar: 'Fan',
       ariaSectionSel: 'Boʻlim',
       ariaPager: 'Modellarni almashtirish',
-      simFrameTitle: 'EduSAT Academy interaktiv simulyatsiyasi'
+      simFrameTitle: 'EduSAT Academy interaktiv simulyatsiyasi',
+      subjBackHome: 'Bosh sahifaga',
+      subjWindowAria: 'Yoʻnalish simulyatsiyalari oynasi'
     },
     svgTexts: {
       'Признак': 'Belgi',

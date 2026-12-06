@@ -148,9 +148,16 @@
       }
     }
 
+    var rafId = 0;
+    function isPaused() {
+      return document.hidden || document.documentElement.classList.contains('ed-modal-open');
+    }
+
     function render(t) {
-      if (!still) requestAnimationFrame(render);
-      if (document.hidden || (t - last < 28 && !still)) return;
+      rafId = 0;
+      if (!still && isPaused()) return;
+      if (!still) rafId = requestAnimationFrame(render);
+      if (t - last < 33 && !still && last !== 0) return;
       last = t;
       ctx.clearRect(0, 0, w, h);
 
@@ -187,11 +194,25 @@
       ctx.globalAlpha = 1;
     }
 
+    function wakeLoop() {
+      if (!still && !isPaused() && !rafId) {
+        last = 0;
+        rafId = requestAnimationFrame(render);
+      }
+    }
+
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('labtheme', readColors);
+    document.addEventListener('visibilitychange', wakeLoop);
+    if ('MutationObserver' in window) {
+      new MutationObserver(wakeLoop).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class']
+      });
+    }
     readColors();
     resize();
-    requestAnimationFrame(render);
+    rafId = requestAnimationFrame(render);
   }
 
   /* 5. Ambient Pointer Glow */
@@ -205,6 +226,7 @@
     var cx = 0;
     var cy = 0;
     window.addEventListener('pointermove', function (e) {
+      if (document.documentElement.classList.contains('ed-modal-open')) return;
       cx = e.clientX;
       cy = e.clientY;
       if (raf) return;
@@ -235,7 +257,7 @@
     update();
   }
 
-  /* 7. Scroll & Filter Stagger Reveals */
+  /* 7. Lightweight Scroll & Group Motion (zero forced reflows on cards) */
   function revealAndGroupMotion() {
     if (still || !('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (entries) {
@@ -249,34 +271,9 @@
 
     document.querySelectorAll('.ed-rail, .ed-feed-head').forEach(function (el, i) {
       el.classList.add('fx-reveal');
-      el.style.setProperty('--d', i * 0.06 + 's');
+      el.style.setProperty('--d', i * 0.05 + 's');
       io.observe(el);
     });
-
-    document.querySelectorAll('#grid .sim').forEach(function (el, i) {
-      el.classList.add('fx-reveal');
-      el.style.setProperty('--d', (i % 4) * 0.045 + 's');
-      io.observe(el);
-    });
-
-    var grid = document.getElementById('grid');
-    if (grid && 'MutationObserver' in window) {
-      var gm = new MutationObserver(function () {
-        var heads = grid.querySelectorAll('.ed-group-head:not(.fx-group-in)');
-        heads.forEach(function (head, idx) {
-          head.style.animationDelay = Math.min(idx, 8) * 35 + 'ms';
-          head.classList.add('fx-group-in');
-        });
-        grid.querySelectorAll('.sim.fx-reveal:not([hidden])').forEach(function (card) {
-          var rect = card.getBoundingClientRect();
-          if (rect.top < window.innerHeight + 120) {
-            card.classList.add('fx-in');
-            io.unobserve(card);
-          }
-        });
-      });
-      gm.observe(grid, { childList: true });
-    }
   }
 
   /* 8. Smooth Scroll-into-Feed when user picks a curriculum section or topic in Sidebar */

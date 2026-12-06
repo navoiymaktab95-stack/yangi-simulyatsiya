@@ -81,21 +81,45 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "EduSAT Academy" },
-      { name: "description", content: "Interactive science simulations" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "EduSAT Academy" },
-      { property: "og:description", content: "Interactive science simulations" },
+      { title: "EduSAT Academy — интерактивные симуляции, анимации и тренажёры" },
+      {
+        name: "description",
+        content:
+          "EduSAT Academy — интерактивные симуляции, научные анимации и тренажёры по биологии, химии и русскому языку.",
+      },
+      { name: "author", content: "EduSAT Academy" },
+      {
+        property: "og:title",
+        content: "EduSAT Academy — интерактивные симуляции, анимации и тренажёры",
+      },
+      {
+        property: "og:description",
+        content:
+          "EduSAT Academy — интерактивные симуляции, научные анимации и тренажёры по биологии, химии и русскому языку.",
+      },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      {
+        name: "twitter:title",
+        content: "EduSAT Academy — интерактивные симуляции, анимации и тренажёры",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "EduSAT Academy — интерактивные симуляции, научные анимации и тренажёры по биологии, химии и русскому языку.",
+      },
+      { name: "twitter:image", content: "/og-image.png" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", type: "image/png", sizes: "192x192", href: "/icon-192.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,

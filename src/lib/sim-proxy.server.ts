@@ -466,11 +466,12 @@ export const SIM_BRIDGE_HTML = `
 
 export function transformSimulationHtml(rawHtml: string, slug: string): string {
   let html = rawHtml;
-  // Base keeps relative sim assets under /sim/<slug>/ even without a trailing slash
-  const baseTag = `<base href="/sim/${slug}/">`;
+  // Strip upstream favicons and inject EduSAT icons
+  html = html.replace(/<link\b[^>]*rel=["'][^"']*icon[^"']*["'][^>]*>/gi, "");
+  const headInject = `<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">`;
   html = /<head[^>]*>/i.test(html)
-    ? html.replace(/(<head[^>]*>)/i, `$1${baseTag}`)
-    : `${baseTag}\n${html}`;
+    ? html.replace(/(<head[^>]*>)/i, `$1${headInject}`)
+    : `${headInject}\n${html}`;
   // Remove external Telegram links inside the simulation header
   html = html.replace(/<a\b[^>]*class="[^"]*\btelegram-link\b[^"]*"[^>]*>[\s\S]*?<\/a>/gi, "");
   // Remove external neofamily brand anchor wrapper (keep brand box non-navigating & EduSAT branded)

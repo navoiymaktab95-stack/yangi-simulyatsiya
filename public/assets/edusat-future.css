@@ -106,16 +106,6 @@ html[data-theme="dark"] body::before {
   background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
   mask-image: none;
   -webkit-mask-image: none;
-  animation: fxNebula 20s ease-in-out infinite alternate;
-}
-
-@keyframes fxNebula {
-  from {
-    background-position: 0% 0%, 0% 0%, 0% 0%, 0 0, 0 0;
-  }
-  to {
-    background-position: 5% 3%, -5% 2%, 0 -4%, 0 0, 0 0;
-  }
 }
 
 #fxStars {
@@ -134,9 +124,8 @@ html[data-theme="dark"] body::before {
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(circle, var(--fx-glow-a), var(--fx-glow-b) 35%, transparent 68%);
-  opacity: 0.48;
+  opacity: 0.45;
   will-change: transform;
-  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 #fxProgress {
@@ -1103,7 +1092,6 @@ html[data-theme="light"] .ed-sandbox-canvas {
   border: 1px solid var(--ed-border) !important;
   border-radius: 14px !important;
   background: var(--ed-surface) !important;
-  backdrop-filter: blur(14px);
   box-shadow: var(--ed-inner-hi), var(--ed-shadow);
   overflow: hidden;
   transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1144,20 +1132,24 @@ html[data-theme="light"] .ed-sandbox-canvas {
   white-space: nowrap;
 }
 
-/* Cards — Lift & Luminous Violet-Cyan Glow on Hover */
+/* Cards — Lift & Luminous Violet-Cyan Glow on Hover (without per-card backdrop-filter blur lag) */
 .ed-workspace .sim {
   position: relative;
   border-radius: 16px !important;
-  background: var(--ed-surface) !important;
-  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.94) !important;
   border: 1px solid var(--ed-border) !important;
   box-shadow: var(--ed-inner-hi), var(--ed-shadow);
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.3s ease,
-    border-color 0.26s ease,
-    background 0.26s ease !important;
-  will-change: transform;
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: 290px 335px;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.24s ease,
+    border-color 0.2s ease,
+    background 0.2s ease !important;
+}
+
+html[data-theme="dark"] .ed-workspace .sim {
+  background: rgba(16, 14, 52, 0.9) !important;
 }
 
 .ed-workspace .sim::after {
@@ -1234,7 +1226,6 @@ html[data-theme="light"] .ed-sandbox-canvas {
   top: 16px;
   left: 16px;
   border-radius: 7px !important;
-  backdrop-filter: blur(8px);
 }
 
 .ed-workspace .sim .body {
@@ -1367,6 +1358,13 @@ html[data-theme="dark"] .ed-workspace .sim[data-subject="rus"]:hover .open {
 .ed-sim-head {
   background: var(--fx-bar);
   backdrop-filter: blur(18px);
+}
+
+.ed-subj-bar {
+  background: var(--fx-bar) !important;
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  border-bottom: 1px solid var(--ed-border) !important;
 }
 
 /* ---------- 10. Responsive Breakpoints ---------- */

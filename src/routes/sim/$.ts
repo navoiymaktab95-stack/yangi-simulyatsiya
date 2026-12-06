@@ -14,6 +14,13 @@ export const Route = createFileRoute("/sim/$")({
         if (tail.includes("..")) return new Response(null, { status: 400 });
         try {
           if (!tail) {
+            const url = new URL(request.url);
+            if (!url.pathname.endsWith("/")) {
+              return new Response(null, {
+                status: 302,
+                headers: { Location: `${url.pathname}/${url.search}` },
+              });
+            }
             const page = await fetchUpstream(`/${slug}/`);
             if (!page) return new Response("Simulation not found", { status: 404 });
             const html = transformSimulationHtml(new TextDecoder().decode(page.buf), slug);

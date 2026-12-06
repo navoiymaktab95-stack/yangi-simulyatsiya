@@ -59,6 +59,12 @@
       if (q === 'uz' || q === 'ru') return q;
     } catch (e) {}
     try {
+      if (window.parent && window.parent !== window && window.parent.EDUSAT_SIM_LANG) {
+        var pLang = window.parent.EDUSAT_SIM_LANG.get();
+        if (pLang === 'uz' || pLang === 'ru') return pLang;
+      }
+    } catch (e) {}
+    try {
       var saved = localStorage.getItem(LANG_KEY);
       if (saved === 'uz' || saved === 'ru') return saved;
     } catch (e) {}
